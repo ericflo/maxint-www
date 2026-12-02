@@ -9,7 +9,7 @@ RUN sed -i '/^user /d; s@^pid .*;@pid /tmp/nginx.pid;@' /etc/nginx/nginx.conf &&
 
 # Apply stable Alpine security fixes released after the pinned base was built.
 USER root
-RUN apk upgrade --no-cache && apk add --no-cache 'libxml2>=2.13.9-r3'
+RUN apk upgrade --no-cache && apk add --no-cache 'libxml2>=2.13.9-r3' 'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0'
 USER 101
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
